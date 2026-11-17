@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMZ Pro Venture | Creative Squad Re-audit · 17 Nov 2026</title>
+
+<style>
+  /* Layout: sticky section rail + single report column; Creative Squad report identity carried over from the 10 Nov edition */
+  :root {
+    --bg: #f4f6fb;
+    --bg-glow: #e6e1ff;
+    --rail: #eaeef6;
+    --panel-a: #ffffff;
+    --panel-b: #f7f9fd;
+    --line: #d5dce8;
+    --text: #141b2b;
+    --muted: #55627a;
+    --accent: #5b45d6;
+    --cyan: #0b7f86;
+    --field: #ffffff;
+    --field-line: #b9c3d4;
+    --note: #eeebff;
+    --copy: #e8f5f6;
+    --th: #edf1f8;
+    --brand-bg: #ece7ff; --brand-line: #b7a9ef; --brand-fg: #3c2a9e;
+    --tag-line: #b7a9ef; --tag-fg: #4a37b8;
+    --high-bg: #fde8ec; --high-fg: #a3193a; --high-line: #f0b5c2;
+    --med-bg: #fdf3df; --med-fg: #8a5a00; --med-line: #ecd29c;
+    --low-bg: #e1f4f6; --low-fg: #0b6870; --low-line: #a6dbe0;
+    --ok-bg: #e3f5ea; --ok-fg: #17663a; --ok-line: #a9dcbc;
+    --positive: #17663a;
+    --negative: #a3193a;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #090d16; --bg-glow: #282044; --rail: #0d1422; --panel-a: #182238; --panel-b: #101725;
+      --line: #29354a; --text: #edf2fa; --muted: #acb9cd; --accent: #a99aff; --cyan: #6ce5e8;
+      --field: #0d1422; --field-line: #42516a; --note: #1c2335; --copy: #0c1726; --th: #192338;
+      --brand-bg: #28203c; --brand-line: #69588e; --brand-fg: #e1d9ff; --tag-line: #514573; --tag-fg: #d8ccff;
+      --high-bg: #3b2230; --high-fg: #ffb0bf; --high-line: #744457;
+      --med-bg: #382f20; --med-fg: #ffdda0; --med-line: #78613b;
+      --low-bg: #143139; --low-fg: #8be6ec; --low-line: #2b6670;
+      --ok-bg: #16301f; --ok-fg: #9ae2b7; --ok-line: #2f6a45;
+      --positive: #9ae2b7; --negative: #ffa8b8;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #090d16; --bg-glow: #282044; --rail: #0d1422; --panel-a: #182238; --panel-b: #101725;
+    --line: #29354a; --text: #edf2fa; --muted: #acb9cd; --accent: #a99aff; --cyan: #6ce5e8;
+    --field: #0d1422; --field-line: #42516a; --note: #1c2335; --copy: #0c1726; --th: #192338;
+    --brand-bg: #28203c; --brand-line: #69588e; --brand-fg: #e1d9ff; --tag-line: #514573; --tag-fg: #d8ccff;
+    --high-bg: #3b2230; --high-fg: #ffb0bf; --high-line: #744457;
+    --med-bg: #382f20; --med-fg: #ffdda0; --med-line: #78613b;
+    --low-bg: #143139; --low-fg: #8be6ec; --low-line: #2b6670;
+    --ok-bg: #16301f; --ok-fg: #9ae2b7; --ok-line: #2f6a45;
+    --positive: #9ae2b7; --negative: #ffa8b8;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 90% 0, var(--bg-glow), transparent 35%), var(--bg);
+    color: var(--text);
+    font: 15px/1.65 var(--font);
+  }
+  a { color: var(--cyan); }
+  button, input, select { font: inherit; background: var(--field); color: var(--text); border: 1px solid var(--field-line); border-radius: 8px; padding: 9px 12px; }
+  button, select { cursor: pointer; }
+  input { width: 100%; }
+  button:hover { border-color: var(--cyan); }
+  :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+  .shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+  aside { position: sticky; top: 0; height: 100vh; padding: 30px 20px; border-right: 1px solid var(--line); background: var(--rail); }
+  .logo { font-weight: 850; font-size: 22px; }
+  .logo span { color: var(--cyan); }
+  nav { margin-top: 30px; }
+  nav a { display: block; padding: 9px 0; text-decoration: none; color: var(--muted); font-size: 13px; }
+  nav a:hover { color: var(--cyan); }
+  main { width: 100%; max-width: 1400px; margin: auto; padding-block: 34px 60px; padding-left: max(44px, env(safe-area-inset-left, 0px)); padding-right: max(44px, env(safe-area-inset-right, 0px)); }
+
+  .top, .section-title, .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .brand { border: 1px solid var(--brand-line); background: var(--brand-bg); color: var(--brand-fg); padding: 8px 14px; border-radius: 40px; font-size: 12px; }
+  .eyebrow { color: var(--cyan); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-top: 42px; }
+  h1 { font-size: clamp(36px, 5vw, 64px); letter-spacing: -2px; line-height: 1.1; margin: 16px 0; text-wrap: balance; }
+  h1 span { color: var(--accent); }
+  h2 { font-size: 26px; letter-spacing: -.6px; margin: 0 0 10px; text-wrap: balance; }
+  h3 { font-size: 18px; margin: 0 0 12px; text-wrap: balance; }
+  p { margin: 10px 0; }
+  .muted, small { color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 26px 0; }
+  .card { min-width: 0; border: 1px solid var(--line); background: linear-gradient(130deg, var(--panel-a), var(--panel-b)); border-radius: 14px; padding: 22px; }
+  .metric { font-size: 29px; font-weight: 750; margin: 8px 0 2px; font-variant-numeric: tabular-nums; }
+  .metric.bad { color: var(--negative); }
+  .metric.good { color: var(--positive); }
+
+  .tag { display: inline-block; border: 1px solid var(--tag-line); color: var(--tag-fg); border-radius: 6px; padding: 3px 9px; font-size: 11px; white-space: nowrap; }
+  .high { background: var(--high-bg); color: var(--high-fg); border-color: var(--high-line); }
+  .medium { background: var(--med-bg); color: var(--med-fg); border-color: var(--med-line); }
+  .low { background: var(--low-bg); color: var(--low-fg); border-color: var(--low-line); }
+  .ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); }
+
+  .note { border-left: 3px solid var(--accent); padding: 16px 20px; background: var(--note); border-radius: 0 10px 10px 0; }
+  .section { margin-top: 44px; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 16px; }
+  table { width: 100%; border-collapse: collapse; min-width: 680px; }
+  th, td { padding: 13px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { background: var(--th); text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-size: 11px; }
+  td { font-size: 13px; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border: 0; }
+  summary { cursor: pointer; color: var(--cyan); }
+  details p { overflow-wrap: anywhere; }
+  code { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+  .copy { padding: 12px 15px; border-left: 2px solid var(--cyan); background: var(--copy); }
+  .toolbar { justify-content: flex-start; margin: 16px 0; }
+  .toolbar input { flex: 1; min-width: 180px; width: auto; }
+  .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 20px 0; }
+  label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+  .field select { width: 100%; }
+  .positive { color: var(--positive); }
+  .negative, .error { color: var(--negative); }
+  ul { padding-left: 20px; }
+  li { margin: 7px 0; }
+  .footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .score { font-weight: 700; }
+  .s-good { color: var(--positive); }
+  .s-mid { color: var(--med-fg); }
+  .s-bad { color: var(--negative); }
+
+  @media (max-width: 1000px) {
+    main { padding-block: 28px; padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .shell { display: block; }
+    aside { height: auto; position: static; padding-block: 18px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); border-right: 0; border-bottom: 1px solid var(--line); }
+    nav { display: flex; gap: 20px; overflow-x: auto; margin-top: 12px; }
+    nav a { white-space: nowrap; }
+    main { padding-block: 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+    .grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { padding: 17px; }
+    .fields { grid-template-columns: 1fr; }
+    .metric { font-size: 25px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  @media print {
+    :root, :root[data-theme="dark"] { --bg:#fff; --bg-glow:#fff; --panel-a:#fff; --panel-b:#fff; --note:#fff; --copy:#fff; --th:#fff; --text:#111; --muted:#444; --line:#bbb; --cyan:#174d75; --accent:#3c2a9e; color-scheme: light; }
+    body { background:#fff; color:#111; font-size:10pt; }
+    .shell { display:block; }
+    aside, .no-print, .toolbar, .status, #copyStatus { display:none !important; }
+    main { max-width:none; padding:0; }
+    .table-scroll { overflow:visible; }
+    table { min-width:0; font-size:9pt; }
+    th, td { padding:7px; }
+    .card, tr { break-inside:avoid; }
+    h2, h3 { break-after:avoid; }
+    h1 { font-size:30pt; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="logo">CREATIVE<span> / </span>SQUAD</div>
+    <nav aria-label="Report sections">
+      <a href="#overview">01 / Executive overview</a>
+      <a href="#matrix">02 / Metrics matrix</a>
+      <a href="#issues">03 / Website issues</a>
+      <a href="#performance">04 / Performance lab</a>
+      <a href="#content">05 / Content amendments</a>
+      <a href="#ads">06 / Google &amp; Meta</a>
+      <a href="#profit">07 / Profitability lab</a>
+      <a href="#search">08 / SEO · AEO · GEO</a>
+      <a href="#roadmap">09 / Action roadmap</a>
+      <a href="#evidence">10 / Evidence &amp; limits</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="top">
+      <span class="brand">Report by Harris Farooqui, Creative Squad</span>
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap"><button id="export" type="button">Export issues (JSON)</button><button id="copyJson" type="button">Copy JSON</button><button id="print" type="button">Print / Save PDF</button></div>
+    </div>
+    <p id="copyStatus" class="muted" role="status" aria-live="polite"></p>
+
+    <header id="overview">
+      <p class="eyebrow">Website &amp; acquisition intelligence · Re-audit</p>
+      <h1>AMZ Pro Venture<br><span>Full-metrics re-audit.</span></h1>
+      <p class="muted">USA market · Calls and booked consultations · Full sitemap crawl + Lighthouse lab tests · 17 November 2026 · Baseline: 10 November 2026 report</p>
+      <p><a href="https://www.amzproventure.com/" target="_blank" rel="noopener">www.amzproventure.com</a></p>
+    </header>
+
+    <div class="grid stats">
+      <div class="card"><small>Sitemap URLs crawled</small><div class="metric">32</div><small>31 return 200 · 1 returns 404</small></div>
+      <div class="card"><small>Broken internal destinations</small><div class="metric bad">3</div><small>/terms-and-conditions, /blog, /book-a-call</small></div>
+      <div class="card"><small>Homepage mobile LCP (lab)</small><div class="metric bad">23.4 s</div><small>Google "good" threshold: ≤ 2.5 s</small></div>
+      <div class="card"><small>Pages with structured data</small><div class="metric bad">0 / 32</div><small>18 pages show FAQ sections</small></div>
+      <div class="card"><small>Lighthouse SEO (3 pages tested)</small><div class="metric good">100</div><small>Mobile and desktop</small></div>
+      <div class="card"><small>Homepage mobile performance</small><div class="metric bad">52</div><small>Desktop 74 · PPC page 84 / 97</small></div>
+      <div class="card"><small>Indexable pages sharing the default title</small><div class="metric">5</div><small>Home, Contact, About, Policy Violation, TikTok Shop</small></div>
+      <div class="card"><small>Fixed since 10 Nov</small><div class="metric good">3</div><small>PPC metadata, robots/sitemap, address</small></div>
+    </div>
+
+    <div class="note">
+      <b>Executive decision:</b>
+      Good progress since 10 November: PPC metadata, crawler files and the business address are fixed.
+      Three blockers now come before any paid scaling. Every case study sends its "Schedule a Free Consultation"
+      button to a 404 page. The homepage hero image takes 23 seconds to render on a lab-tested phone.
+      The guarantee and the review badges are still unqualified. Google Search on the PPC service page is
+      ready for a bounded test once tracking is validated. Case-study pages should not be used as ad
+      destinations until their call-to-action works. A profitability winner is still not established.
+    </div>
+
+    <section class="section">
+      <div class="grid">
+        <article class="card">
+          <h3>Confirmed business model</h3>
+          <p>Initial calls are free. Selected account-resolution sessions start at <b>$99</b>. Service fees range from <b>$1,500–$5,000 per service</b>, depending on complexity and requirements.</p>
+          <small>Owner-supplied economics, unchanged from the 10 Nov report. The site itself mentions a "$99 audit fee" only on the Reimbursement Claims FAQ. The 60% service contribution does not establish the margin on $99 sessions.</small>
+        </article>
+        <article class="card">
+          <h3>What is working</h3>
+          <p>Server-rendered Next.js pages with fast server response (≈40 ms lab TTFB), 100/100 Lighthouse SEO, canonical tags on every live page, full image alt coverage, a crawler-friendly robots.txt with an XML sitemap, and 21 dedicated service pages.</p>
+          <small>Published results and review ratings are not independently verified. Rankings, backlinks and AI citations were not measured in this run (see Evidence &amp; limits).</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="matrix">
+      <h2>Metrics matrix</h2>
+      <p class="muted">Every metric this audit could measure, rated against a standard benchmark and compared with the 10 November baseline. Lab values come from local Lighthouse 12 runs (simulated throttling), not real-user field data.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Area</th><th>Metric</th><th>Result</th><th>Benchmark</th><th>Rating</th><th>vs 10 Nov</th></tr></thead>
+          <tbody>
+            <tr><td>Crawl</td><td>Sitemap URLs returning 200</td><td>31 / 32</td><td>100%</td><td><span class="tag medium">Watch</span></td><td>New metric</td></tr>
+            <tr><td>Crawl</td><td>Broken internal link targets</td><td>3 (Terms, Blog, Book-a-call)</td><td>0</td><td><span class="tag high">Fail</span></td><td>Was 1</td></tr>
+            <tr><td>Crawl</td><td>robots.txt / XML sitemap</td><td>200 / 200 (sitemap_index.xml)</td><td>Present</td><td><span class="tag ok">Pass</span></td><td><span class="tag ok">Fixed</span></td></tr>
+            <tr><td>Crawl</td><td>404 page status and noindex</td><td>Real 404 + noindex</td><td>Real 404</td><td><span class="tag ok">Pass</span></td><td>New metric</td></tr>
+            <tr><td>On-page</td><td>Unique title tags (live pages)</td><td>24 / 31 unique</td><td>100%</td><td><span class="tag medium">Fail</span></td><td>New metric</td></tr>
+            <tr><td>On-page</td><td>Unique meta descriptions</td><td>26 / 31 unique</td><td>100%</td><td><span class="tag medium">Fail</span></td><td>New metric</td></tr>
+            <tr><td>On-page</td><td>Pages with exactly one H1</td><td>30 / 31</td><td>100%</td><td><span class="tag low">Watch</span></td><td>Contact page has none</td></tr>
+            <tr><td>On-page</td><td>Self-referencing canonical</td><td>31 / 31</td><td>100%</td><td><span class="tag ok">Pass</span></td><td>New metric</td></tr>
+            <tr><td>On-page</td><td>Images missing alt text</td><td>0</td><td>0</td><td><span class="tag ok">Pass</span></td><td>New metric</td></tr>
+            <tr><td>On-page</td><td>Structured data (JSON-LD)</td><td>0 / 32 pages</td><td>Organization + Service + FAQ</td><td><span class="tag high">Fail</span></td><td>New metric</td></tr>
+            <tr><td>On-page</td><td>Open Graph tags</td><td>0 / 32 pages</td><td>Present</td><td><span class="tag medium">Fail</span></td><td>New metric</td></tr>
+            <tr><td>Performance</td><td>Homepage mobile LCP / TBT / CLS</td><td>23.4 s / 660 ms / 0</td><td>≤2.5 s / ≤200 ms / ≤0.1</td><td><span class="tag high">Fail</span></td><td>Not tested before</td></tr>
+            <tr><td>Performance</td><td>Homepage page weight (mobile)</td><td>4,587 KiB</td><td>&lt; 1,600 KiB</td><td><span class="tag high">Fail</span></td><td>Not tested before</td></tr>
+            <tr><td>Performance</td><td>Service and case pages, mobile LCP</td><td>4.3–4.7 s</td><td>≤2.5 s</td><td><span class="tag medium">Watch</span></td><td>Not tested before</td></tr>
+            <tr><td>Performance</td><td>Server response (TTFB, lab)</td><td>≈40 ms</td><td>≤800 ms</td><td><span class="tag ok">Pass</span></td><td>Not tested before</td></tr>
+            <tr><td>Accessibility</td><td>Lighthouse accessibility</td><td>85–91</td><td>≥ 90</td><td><span class="tag medium">Watch</span></td><td>Not tested before</td></tr>
+            <tr><td>Trust</td><td>Legal pages live (Terms / Privacy / Refund)</td><td>No / Yes / Yes</td><td>All three</td><td><span class="tag high">Fail</span></td><td>Terms link removed, page still missing</td></tr>
+            <tr><td>Trust</td><td>Address consistency</td><td>Delaware on contact + privacy</td><td>One address everywhere</td><td><span class="tag ok">Pass</span></td><td><span class="tag ok">Fixed</span></td></tr>
+            <tr><td>Trust</td><td>Linked, verifiable review badges</td><td>0 of 5 badges linked</td><td>All link to a profile</td><td><span class="tag high">Fail</span></td><td>New finding</td></tr>
+            <tr><td>Measurement</td><td>Tag Manager containers per page</td><td>2 (GTM-MBM9CCKT, GTM-PKBQHXMS)</td><td>1, or a documented split</td><td><span class="tag medium">Watch</span></td><td>New finding</td></tr>
+            <tr><td>Off-site</td><td>Rankings · backlinks · AI citations</td><td>Not measured</td><td>—</td><td><span class="tag">Gap</span></td><td>Still untested</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="issues">
+      <div class="section-title">
+        <h2>Website issues window</h2>
+        <span class="tag" id="count">17 review items</span>
+      </div>
+      <p class="muted">Expand each finding for its evidence, fix, owner and acceptance test. The "Since 10 Nov" column shows whether the finding is new, still open, partly fixed or resolved. Review status is a note saved in your browser only.</p>
+
+      <div class="toolbar">
+        <input id="query" type="search" aria-label="Search issues" placeholder="Search issues or fixes…">
+        <select id="severity" aria-label="Filter priority">
+          <option value="">All priorities</option>
+          <option>High</option>
+          <option>Medium</option>
+          <option>Low</option>
+          <option>Resolved</option>
+        </select>
+        <select id="change" aria-label="Filter change since 10 Nov">
+          <option value="">All changes</option>
+          <option>New</option>
+          <option>Still open</option>
+          <option>Partly fixed</option>
+          <option>Resolved</option>
+        </select>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Priority</th><th>Finding / amendment</th><th>Since 10 Nov</th><th>Review status</th></tr></thead>
+          <tbody id="issueRows">
+
+            <tr data-priority="High" data-change="New">
+              <td><span class="tag high">High</span></td>
+              <td><b>Case-study consultation button leads to a 404</b>
+                <details><summary>Evidence &amp; resolution</summary>
+                  <p>The "Schedule a Free Consultation" button on all six case studies links to <code>/book-a-call</code>, which returns HTTP 404. These are the site's main proof pages, so the conversion path breaks at the point of highest intent.</p>
+                  <p><b>Fix:</b> Point the button to the working consultation form (homepage form or <code>/contact-us</code>), or publish a real <code>/book-a-call</code> page. Add a link check to the release process.</p>
+                  <p><b>Owner:</b> Developer.<br><b>Accept:</b> All six case-study buttons return 200 and record one consultation-start event.</p>
+                </details></td>
+              <td><span class="tag">New</span></td>
+              <td><select class="status" aria-label="Book-a-call status"><option>Open</option><option>In progress</option><option>Ready to verify</option></select></td>
+            </tr>
+
+            <tr data-priority="High" data-change="New">
+              <td><span class="tag high">High</span></td>
+              <td><b>Homepage hero image makes mobile load very slow</b>
+                <details><summary>Evidence &amp; resolution</summary>
+                  <p>Lighthouse mobile (lab): performance 52, LCP 23.4 s, TBT 660 ms, 4,587 KiB transferred. The hero image <code>frame-11.png</code> uses a 1x/2x <code>srcSet</code> with no <code>sizes</code> attribute, so phones download the 3,840 px version (3,589 KiB). Estimated savings: 3,173 KiB from responsive images and 638 KiB from modern formats.</p>
+                  <p><b>Fix:</b> Give the Next.js <code>Image</code> a <code>sizes</code> value (for example <code>(max-width: 768px) 100vw, 50vw</code>), set <code>priority</code>, and export the hero as WebP/AVIF under 200 KiB. Then re-test the remaining 1,090-element DOM.</p>
+                  <p><b>Owner:</b> Developer.<br><b>Accept:</b> Mobile lab LCP ≤ 2.5 s and total weight under 1.6 MB, confirmed later with field data in Search Console.</p>
+                </details></td>
+              <td><span class="tag">New</span></td>
+              <td><select class="status" aria-label="Hero image status"><option>Open</option><option>In progress</option><option>Ready to verify</option></select></td>
+            </tr>
+
+            <tr data-priority="High" data-change="Partly fixed">
+              <td><span class="tag high">High</span></td>
+              <td><b>Terms &amp; Conditions page still missing</b>
+                <details><summary>Evidence &amp; resolution</summary>
+                  <p>The footer no longer links to Terms, but <a href="https://www.amzproventure.com/terms-and-conditions" target="_blank" rel="noopener">/terms-and-conditions</a> still returns 404 and is still listed in <code>sitemap_index.xml</code>. The refund policy says that registering for a service means accepting "all the terms and conditions", yet no terms document is published.</p>
+                  <p><b>Fix:</b> Publish accurate service, payment and cancellation terms at that URL and restore the footer link. Until then, remove the URL from the sitemap.</p>
+                  <p><b>Owner:</b> Business owner + developer.<br><b>Accept:</b> Terms URL returns 200, is linked in the footer and matches the sitemap.</p>
+                </details></td>
+              <td><span class="tag medium">Partly fixed</span></td>
+              <td><select class="status" aria-label="Terms status"><option>Open</option><option>In progress</option><option>Ready to verify</option></select></td>
+            </tr>
+
+            <tr data-priority="High" data-change="Still open">
+              <td><span class="tag high">High</span></td>
+              <td><b>"100% Satisfaction Guaranteed or Refunded" needs qualification</b>
+                <details><summary>Evidence &amp; resolution</summary>
+                  <p>The badge appears on the homepage, PPC, Product Hunting, Account Health and Shopify pages. The <a href="https://www.amzproventure.com/refund-policy" target="_blank" rel="noopener">refund policy</a> only allows refunds for team-side failures after a Quality Assurance review. It excludes change of heart, client-side delays and completed work, and says the policy can change without notice.</p>
+                  <p><b>Fix:</b> Replace the badge with qualified wording beside the offer and link to the policy. Remove "without prior notice" or tie changes to new purchases only.</p>
+                  <p><b>Owner:</b> Business owner + content lead.<br><b>Accept:</b> Every guarantee mention matches the policy's eligibility.</p>
+                </details></td>
+              <td><span class="tag">Still open</span></td>
+              <td><select class="status" aria-label="Guarantee status"><option>Open</option><option>In progress</option><option>Ready to verify</option></select></td>
+            </tr>
+
+            <tr data-priority="High" data-change="Still open">
+              <td><span class="tag high">High</span></td>
+              <td><b>Outcome and suspension claims need evidence</b>
+                <details><summary>Evidence &amp; resolution</summary>
+                  <p>The homepage H1 is still "Grow Your Brand to a $Million a Month". Body copy says "nothing gets suspended". The page also lists unsourced totals: "$5,573,590 generated in revenue" and "1,557,809 managed across Google &amp; Facebook Ads".</p>
+                  <p><b>Fix:</b> Lead with service scope. Add the period, method and source for every aggregate figure. Remove absolute suspension wording.</p>
+                  <p><b>Owner:</b> Content lead + account lead.<br><b>Accept:</b> Every number on the homepage has a stated basis, and no universal outcome promise remains.</p>
+                </details></td>
+              <td><span class="tag">Still open</span></td>
+              <td><select class="status" aria-label="Claims status"><option>Open</option><option>In progress</option><option>Ready to verify</option></select></td>
+            </tr>
+
+            <tr data-priority="High" data-change="New">
+              <td><span class="tag high">High</span></td>
+              <td><b>"4.9 / 5" review badges cannot be verified</b>
+                <details><summary>Evidence &amp; resolution</summary>
+                  <p>The footer on every page shows "Reviewed on 4.9 / 5" with Clutch, Trustpilot, GoodFirms, Google Reviews and Shopify Reviews logos. None of the badges links to a profile, and a web search on 17 Nov found no public profile under the AMZ ProVenture name on those platforms. That does not prove no profile exists.</p>
+                  <p><b>Fix:</b> Link each badge to its live profile with the real rating and review count, or remove it. Third-party ratings shown without a source are an advertising misrepresentation risk.</p>
+                  <p><b>Owner:</b> Business owner.<br><b>Accept:</b> Each displayed rating links to a profile that shows the same figure.</p>
+                </details></td>
+              <td><span class="tag">New</span></td>
+              <td><select class="status" aria-label="Reviews status"><option>Open</option><option>In progress</option><option>Ready to verify</option></select></td>
+            </tr>
+
+            <tr data-priority="High" data-change="Still open">
+              <td><span class="tag high">High</span><br><small>Partly tested</small></td>
+              <td><b>Qualified-call and booking measurement needs validation</b>
+                <details><summary>Coverage gap &amp; resolution</summary>
+                  <p>Two Google Tag Manager containers (<code>GTM-MBM9CCKT</code> and <code>GTM-PKBQHXMS</code>) load on every page, which risks duplicate pageviews and conversions. Booking paths found: a 3-step homepage form, the <code>/contact-us</code> operations-audit form and a phone number. No analytics, CRM or call-tracking account was available, and no test lead was submitted.</p>
+                  <p><b>Fix:</b> Confirm the purpose of each container and remove duplicate tags. Verify consented form, call and attendance events. Deduplicate one person across pathways.</p>
+                  <p><b>Owner:</b> Analytics lead.<br><b>Accept:</b> A consented test journey records one unique lead with the correct source, once.</p>
+                </details></td>
+              <td><span class="tag">Still open</span></td>
+              <td><select class="status" aria-label="Measurement status"><option>Open</option><option>In progress</option><option>Ready to verify</option></select></td>
+            </tr>
+
+            <tr data-priority="Medium" data-change="New">
+              <td><span class="tag medium">Medium</span></td>
+              <td><b>Five indexable pages share the default title and description</b>
+                <details><summary>Evidence &amp; resolution</summary>
+                  <p>Home, Contact, About, Policy Violation Resolution and TikTok Shop all use "AMZ ProVenture - E-Commerce Growth Experts" with the same generic description. The homepage title omits the core service terms.</p>
+                  <p><b>Fix:</b> Write a unique title (≤ 60 characters) and description (≤ 155 characters) for each page, for example "Amazon Policy Violation Resolution Services | AMZ Pro Venture".</p>
+                  <p><b>Owner:</b> SEO lead.<br><b>Accept:</b> All 31 live pages have unique titles and descriptions.</p>
+                </details></td>
+              <td><span class="tag">New</span></td>
+              <td><select class="status" aria-label="Duplicate titles status"><option>Open</option><option>In progress</option><option>Ready to verify</option></select></td>
+            </tr>
+
+            <tr data-priority="Medium" data-change="New">
+              <td><span class="tag medium">Medium</span></td>
+              <td><b>ASIN Reinstatement page reuses the suspension title</b>
+                <details><summary>Evidence &amp; resolution</summary>
+                  <p><a href="https://www.amzproventure.com/amazon-asin-reinstatement" target="_blank" rel="noopener">/amazon-asin-reinstatement</a> uses the title "Amazon Account Suspended | AMZ Pro Venture", the same title as the suspension page. This is the template-copy pattern that affected the PPC page on 10 Nov, and the two pages now compete for the same query.</p>
+                  <p><b>Fix:</b> Use "Amazon ASIN Reinstatement Services | AMZ Pro Venture" with an ASIN-specific description.</p>
+                  <p><b>Owner:</b> SEO lead + developer.<br><b>Accept:</b> Raw and rendered metadata match the ASIN service.</p>
+                </details></td>
+              <td><span class="tag">New</span></td>
+              <td><select class="status" aria-label="ASIN title status"><option>Open</option><option>In progress</option><option>Ready to verify</option></select></td>
+            </tr>
+
+            <tr data-priority="Medium" data-change="New">
+              <td><span class="tag medium">Medium</span></td>
+              <td><b>Footer "Blog" link returns 404 on 30 pages</b>
+                <details><summary>Evidence &amp; resolution</summary>
+                  <p>The footer Resources menu links to <code>/blog</code>, which returns 404, on 30 of 32 crawled pages.</p>
+                  <p><b>Fix:</b> Publish the blog or remove the link. A blog is also the natural home for the buyer-answer topics in section 08.</p>
+                  <p><b>Owner:</b> Developer + content lead.<br><b>Accept:</b> No sitewide link returns 404.</p>
+                </details></td>
+              <td><span class="tag">New</span></td>
+              <td><select class="status" aria-label="Blog link status"><option>Open</option><option>In progress</option><option>Ready to verify</option></select></td>
+            </tr>
+
+            <tr data-priority="Medium" data-change="New">
+              <td><span class="tag medium">Medium</span></td>
+              <td><b>No structured data or social preview tags</b>
+                <details><summary>Evidence &amp; resolution</summary>
+                  <p>None of the 32 pages has JSON-LD or Open Graph tags. Eighteen service pages already have visible FAQ sections.</p>
+                  <p><b>Fix:</b> Add Organization (name, Delaware address, phone, logo, sameAs) sitewide, Service on service pages, FAQPage where the answers are visible, and og:title, og:description and og:image.</p>
+                  <p><b>Owner:</b> Developer + SEO lead.<br><b>Accept:</b> Rich Results Test validates without errors. Shared links show a preview card.</p>
+                </details></td>
+              <td><span class="tag">New</span></td>
+              <td><select class="status" aria-label="Schema status"><option>Open</option><option>In progress</option><option>Ready to verify</option></select></td>
+            </tr>
+
+            <tr data-priority="Medium" data-change="Still open">
+              <td><span class="tag medium">Medium</span></td>
+              <td><b>Case-study measurement context needs strengthening</b>
+                <details><summary>Evidence &amp; resolution</summary>
+                  <p>The <a href="https://www.amzproventure.com/amazon-listing-optimization-service-case-study" target="_blank" rel="noopener">listing case study</a> reports +215% sales, +190% units and +178% orders for SpeedBump with no comparison dates, baseline values, ad-spend change or attribution notes. The other five case studies follow the same format.</p>
+                  <p><b>Fix:</b> Add the before and after periods, baseline and end values, spend changes and permissioned screenshots.</p>
+                  <p><b>Owner:</b> Account lead.<br><b>Accept:</b> A reader can reproduce each percentage.</p>
+                </details></td>
+              <td><span class="tag">Still open</span></td>
+              <td><select class="status" aria-label="Case study status"><option>Open</option><option>In progress</option><option>Ready to verify</option></select></td>
+            </tr>
+
+            <tr data-priority="Medium" data-change="New">
+              <td><span class="tag medium">Medium</span></td>
+              <td><b>Accessibility failures on key templates</b>
+                <details><summary>Evidence &amp; resolution</summary>
+                  <p>Homepage Lighthouse: 14 colour-contrast failures, 8 buttons without an accessible name, 1 unnamed link and 1 redundant alt. The PPC and case-study pages have the same contrast and naming failures. Accessibility scores range from 85 to 91.</p>
+                  <p><b>Fix:</b> Add aria-labels to icon and carousel buttons, and darken low-contrast text to at least 4.5:1.</p>
+                  <p><b>Owner:</b> Developer.<br><b>Accept:</b> Lighthouse accessibility ≥ 95 on the tested templates.</p>
+                </details></td>
+              <td><span class="tag">New</span></td>
+              <td><select class="status" aria-label="Accessibility status"><option>Open</option><option>In progress</option><option>Ready to verify</option></select></td>
+            </tr>
+
+            <tr data-priority="Low" data-change="New">
+              <td><span class="tag low">Low</span></td>
+              <td><b>Contact page heading, 70 MB roadmap PDF and brand naming</b>
+                <details><summary>Evidence &amp; resolution</summary>
+                  <p>The contact page has no H1. The homepage offers a direct download of <code>/assets/Road Map.pdf</code>, which is 70.4 MB and has a space in its filename. Titles alternate between "AMZ ProVenture" and "AMZ Pro Venture". Some H1s join words where line breaks are used ("Amazon PPCThat", "Front ofBuyers").</p>
+                  <p><b>Fix:</b> Add an H1, compress the PDF to under 5 MB and rename it to <code>roadmap.pdf</code>, choose one brand spelling, and add a space before each line break.</p>
+                  <p><b>Owner:</b> Developer + content lead.<br><b>Accept:</b> One brand spelling everywhere, and the PDF downloads in seconds on mobile.</p>
+                </details></td>
+              <td><span class="tag">New</span></td>
+              <td><select class="status" aria-label="Minor fixes status"><option>Open</option><option>In progress</option><option>Ready to verify</option></select></td>
+            </tr>
+
+            <tr data-priority="Resolved" data-change="Resolved">
+              <td><span class="tag ok">Resolved</span></td>
+              <td><b>PPC metadata now describes PPC</b>
+                <details><summary>Verification</summary>
+                  <p>Title: "Amazon PPC Management Services | AMZ Pro Venture". Description: "Expert Amazon PPC management services — campaign setup, keyword research, bid optimization…". Verified on 17 Nov.</p>
+                </details></td>
+              <td><span class="tag ok">Resolved</span></td>
+              <td><select class="status" aria-label="PPC metadata status"><option>Ready to verify</option><option>Open</option><option>In progress</option></select></td>
+            </tr>
+
+            <tr data-priority="Resolved" data-change="Resolved">
+              <td><span class="tag ok">Resolved</span></td>
+              <td><b>robots.txt and XML sitemap published</b>
+                <details><summary>Verification</summary>
+                  <p><code>/robots.txt</code> returns 200. It explicitly allows Googlebot, Bingbot, GPTBot, ClaudeBot, PerplexityBot, Google-Extended and other AI crawlers, blocks /api/ and /admin/, and declares <code>sitemap_index.xml</code> (32 URLs, lastmod 2026-11-14). The sitemap still lists the 404 Terms URL.</p>
+                </details></td>
+              <td><span class="tag ok">Resolved</span></td>
+              <td><select class="status" aria-label="Robots status"><option>Ready to verify</option><option>Open</option><option>In progress</option></select></td>
+            </tr>
+
+            <tr data-priority="Resolved" data-change="Resolved">
+              <td><span class="tag ok">Resolved</span></td>
+              <td><b>Business address now consistent</b>
+                <details><summary>Verification</summary>
+                  <p>The privacy policy and contact page both show AMZ ProVenture LLC, 919 North Market Street, Suite 950, Wilmington, DE 19801. The Texas address is gone.</p>
+                </details></td>
+              <td><span class="tag ok">Resolved</span></td>
+              <td><select class="status" aria-label="Address status"><option>Ready to verify</option><option>Open</option><option>In progress</option></select></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="empty" hidden>No issues match your filters.</p>
+    </section>
+
+    <section class="section" id="performance">
+      <h2>Performance lab</h2>
+      <p class="muted">Lighthouse 12.2.1 run locally in headless Chromium on 17 Nov. Mobile uses simulated 4G and CPU throttling. These are single lab runs. Field data (CrUX) was not available because the PageSpeed API quota was exhausted.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Page</th><th>Device</th><th>Perf</th><th>A11y</th><th>Best pr.</th><th>SEO</th><th>LCP</th><th>TBT</th><th>CLS</th><th>Weight</th></tr></thead>
+          <tbody>
+            <tr><td>Homepage</td><td>Mobile</td><td class="score s-bad">52</td><td class="score s-mid">86</td><td class="score s-good">96</td><td class="score s-good">100</td><td class="s-bad">23.4 s</td><td class="s-bad">660 ms</td><td>0</td><td>4,587 KiB</td></tr>
+            <tr><td>Homepage</td><td>Desktop</td><td class="score s-mid">74</td><td class="score s-good">90</td><td class="score s-good">96</td><td class="score s-good">100</td><td class="s-bad">4.7 s</td><td>10 ms</td><td>0</td><td>6,326 KiB</td></tr>
+            <tr><td>PPC service</td><td>Mobile</td><td class="score s-mid">84</td><td class="score s-mid">85</td><td class="score s-good">96</td><td class="score s-good">100</td><td class="s-mid">4.3 s</td><td>50 ms</td><td>0</td><td>642 KiB</td></tr>
+            <tr><td>PPC service</td><td>Desktop</td><td class="score s-good">97</td><td class="score s-good">90</td><td class="score s-good">96</td><td class="score s-good">100</td><td>1.3 s</td><td>0 ms</td><td>0</td><td>1,370 KiB</td></tr>
+            <tr><td>Listing case study</td><td>Mobile</td><td class="score s-mid">81</td><td class="score s-good">91</td><td class="score s-good">96</td><td class="score s-good">100</td><td class="s-mid">4.7 s</td><td>100 ms</td><td>0</td><td>728 KiB</td></tr>
+            <tr><td>Contact</td><td>Mobile</td><td colspan="8">Run failed (no first contentful paint in the lab). Re-test in PageSpeed Insights.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted"><small>Score colours: green ≥ 90, amber 50–89, red &lt; 50. Desktop weight is higher because larger images are served at desktop widths.</small></p>
+    </section>
+
+    <section class="section" id="content">
+      <h2>Content amendment window</h2>
+      <p class="muted">Proposed wording for owner review. Publish only verified claims and terms.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Homepage title and H1</h3>
+          <div class="copy"><b>Title:</b> Amazon Account Management &amp; Growth Agency | AMZ Pro Venture<br><br><b>H1:</b> Amazon account management and ecommerce growth, built around your business.</div>
+          <p>The title names the core service. The H1 states scope instead of a universal revenue outcome.</p>
+        </article>
+        <article class="card">
+          <h3>Guarantee badge replacement</h3>
+          <div class="copy">Refunds available when we miss agreed deadlines or deliverables. <u>See refund policy</u>.</div>
+          <p>Replaces "100% Satisfaction Guaranteed or Refunded" on five pages.</p>
+        </article>
+        <article class="card">
+          <h3>Homepage statistics</h3>
+          <div class="copy">$5.57M in client revenue attributed to campaigns we managed, [start month] – [end month]. Source: [client ad-platform and Seller Central reports].</div>
+          <p>Every aggregate figure states its period and source. Replace the bracketed values with the real basis.</p>
+        </article>
+        <article class="card">
+          <h3>Duplicate-title fixes</h3>
+          <div class="copy">
+            <b>About:</b> About AMZ Pro Venture | Amazon &amp; Ecommerce Agency<br>
+            <b>Contact:</b> Contact AMZ Pro Venture | Book a Free Consultation<br>
+            <b>Policy:</b> Amazon Policy Violation Resolution Services | AMZ Pro Venture<br>
+            <b>ASIN:</b> Amazon ASIN Reinstatement Services | AMZ Pro Venture<br>
+            <b>TikTok:</b> TikTok Shop Agency: Setup &amp; Management | AMZ Pro Venture
+          </div>
+        </article>
+        <article class="card">
+          <h3>Free call versus paid work</h3>
+          <div class="copy">Book a free initial call.<br><br>Selected account-resolution sessions start at $99. Service projects range from $1,500 to $5,000 per service, depending on complexity and requirements.</div>
+          <p>Unchanged from 10 Nov. The site still states pricing only in one FAQ.</p>
+        </article>
+        <article class="card">
+          <h3>Review badges</h3>
+          <div class="copy">Rated 4.9 on Clutch (NN reviews) → links to the live Clutch profile</div>
+          <p>Show only platforms with a live profile, each with its real rating and review count.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="ads">
+      <h2>Google &amp; Meta advertising assessment</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Google · $2,000/month</span>
+          <h3 style="margin-top:14px">Service-led search demand</h3>
+          <p><b>Ready now:</b> The PPC page now has matching metadata, loads with a desktop LCP of 1.3 s and has a working form. It is the strongest first destination.</p>
+          <p><b>Not ready:</b> Case studies (404 CTA), the homepage (23 s mobile LCP), and any page with the unqualified guarantee or unlinked ratings.</p>
+          <p><b>Test:</b> One priority service, tightly themed exact and phrase keywords, relevant negatives, and the matching service page. Measure qualified calls and acquired clients, not form starts.</p>
+          <p><b>Policy:</b> Unverified ratings and an unqualified guarantee are misrepresentation risks, not a confirmed violation. Review <a href="https://support.google.com/adspolicy/answer/6020955?hl=en" target="_blank" rel="noopener">Misrepresentation</a> and <a href="https://support.google.com/adspolicy/answer/6368661?hl=en" target="_blank" rel="noopener">Destination requirements</a>.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Meta · $1,500/month</span>
+          <h3 style="margin-top:14px">Process-led education</h3>
+          <p><b>Pros:</b> Six case studies can become carousel and short-video creative once their figures are dated and the CTA works.</p>
+          <p><b>Cons:</b> Cold audiences have weaker intent. Earnings-led claims ("$1M a month") are high-risk creative.</p>
+          <p><b>Test:</b> Service demonstrations, seller qualification and an instant form or the homepage 3-step form. Use consented remarketing only if audience volume supports it. Compare client acquisition cost.</p>
+          <p><b>Policy:</b> Review <a href="https://transparency.meta.com/policies/ad-standards/" target="_blank" rel="noopener">Meta Advertising Standards</a> before launch. No compliance approval is claimed.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="profit">
+      <h2>Profitability lab</h2>
+      <p class="muted">Confirmed service economics; acquisition scenarios remain hypothetical. The $99 sessions are excluded because their costs and sales pathway are unknown.</p>
+      <div class="card">
+        <div class="fields">
+          <div class="field"><label for="fee">Service revenue collected per client ($)</label>
+            <select id="fee"><option value="1500">1,500 · starting service fee</option><option value="3250">3,250 · arithmetic midpoint, not average</option><option value="5000">5,000 · upper service fee</option></select></div>
+          <div class="field"><label for="cost">Production &amp; management cost (%)</label><input id="cost" type="number" min="0" max="100" value="40"></div>
+          <div class="field"><label for="google">Google monthly media ($)</label><input id="google" type="number" min="0" value="2000"></div>
+          <div class="field"><label for="meta">Meta monthly media ($)</label><input id="meta" type="number" min="0" value="1500"></div>
+          <div class="field"><label for="gCPA">Assumed Google service-client CPA ($)</label><input id="gCPA" type="number" min="0.01" placeholder="Unknown · enter a scenario"></div>
+          <div class="field"><label for="mCPA">Assumed Meta service-client CPA ($)</label><input id="mCPA" type="number" min="0.01" placeholder="Unknown · enter a scenario"></div>
+        </div>
+        <p id="error" class="error" role="status" aria-live="polite"></p>
+        <p class="note" id="threshold">At the $1,500 fee and 40% cost: $900 contribution per service client; 1.67× media-only break-even ROAS.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Platform</th><th>Revenue needed to cover media</th><th>Whole service clients needed</th></tr></thead>
+            <tbody id="breakRows"><tr><td>Google</td><td>$3,333.33</td><td>3</td></tr><tr><td>Meta</td><td>$2,500.00</td><td>2</td></tr></tbody>
+          </table>
+        </div>
+        <h3 style="margin-top:24px">CPA sensitivity scenarios</h3>
+        <p class="muted">Enter an assumed service-client CPA for each platform. Lower-CPA uses 75% of that input; base uses 100%; higher-CPA uses 150%. These are sensitivity calculations, not market benchmarks or forecasts.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Platform / scenario</th><th>Assumed CPA</th><th>Expected clients</th><th>Revenue</th><th>Contribution after media</th></tr></thead>
+            <tbody id="scenarioRows"><tr><td colspan="5">Enter CPA assumptions to calculate. Profitability is undetermined.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="muted"><small>Clients = media spend ÷ assumed CPA. Revenue = clients × collected service revenue. Contribution after media = revenue × (1 − production &amp; management cost rate) − media spend. Fractional clients are expected values. Full payment is assumed in the period. Other acquisition costs, taxes, refunds and overhead are excluded where not already included in production &amp; management cost. This is not net profit.</small></p>
+      </div>
+    </section>
+
+    <section class="section" id="search">
+      <h2>SEO · AEO · GEO recommendations</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">SEO · search engines</span>
+          <h3 style="margin-top:14px">Fix duplicates, links and speed</h3>
+          <ul>
+            <li>Write unique titles for the 5 default-title pages, plus the ASIN page.</li>
+            <li>Fix the three 404 targets and remove the Terms URL from the sitemap until it exists.</li>
+            <li>Fix the hero image first. It is the largest single performance gain.</li>
+            <li>Submit <code>sitemap_index.xml</code> in Search Console and monitor Core Web Vitals field data.</li>
+          </ul>
+          <small>No ranking, keyword-volume or backlink data was measured in this run.</small>
+        </article>
+        <article class="card">
+          <span class="tag">AEO · answer engines</span>
+          <h3 style="margin-top:14px">Turn FAQs into structured answers</h3>
+          <ul>
+            <li>Eighteen pages already answer buyer questions. Add FAQPage markup that matches the visible text.</li>
+            <li>Answer "Can you guarantee reinstatement?" consistently with the refund policy.</li>
+            <li>Publish pricing ranges on service pages, not only inside one FAQ.</li>
+            <li>Use the blog URL for long-form answers instead of a 404.</li>
+          </ul>
+          <small>FAQ markup does not guarantee a rich result.</small>
+        </article>
+        <article class="card">
+          <span class="tag">GEO · generative engines</span>
+          <h3 style="margin-top:14px">Make the entity verifiable</h3>
+          <ul>
+            <li>Crawler access is now open to GPTBot, ClaudeBot, PerplexityBot and Google-Extended.</li>
+            <li>Add Organization schema with sameAs links to Facebook, Instagram and verified review profiles.</li>
+            <li>Choose one brand spelling: "AMZ ProVenture" or "AMZ Pro Venture".</li>
+            <li>Build third-party mentions. No independent review profile was found in search.</li>
+          </ul>
+          <small>No AI citations or mentions were measured. <code>/llms.txt</code> returns 404, which is optional.</small>
+        </article>
+        <article class="card">
+          <h3>Recommended buyer-answer topics</h3>
+          <ul>
+            <li>What does Amazon account management include?</li>
+            <li>How is PPC management priced and reported?</li>
+            <li>What happens during the free initial call?</li>
+            <li>When is an account-resolution session chargeable?</li>
+            <li>How long does ASIN reinstatement usually take?</li>
+          </ul>
+          <p><a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener">Google's AI search guidance</a> emphasizes existing SEO fundamentals. Special markup does not guarantee inclusion.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <h2>30 / 60 / 90-day action roadmap</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Days 1–30 · establish readiness</h3>
+          <p><b>Week 1:</b> fix the /book-a-call CTA, the /blog link and the hero image. <b>Weeks 2–4:</b> publish Terms, qualify the guarantee, link or remove the review badges, write unique titles, add Organization and FAQ schema, and consolidate GTM so one test lead is counted once.</p>
+          <span class="tag high">Gate: working CTAs + accurate offer + one-count tracking</span>
+        </article>
+        <article class="card">
+          <h3>Days 31–60 · test focused offers</h3>
+          <p>Run a bounded Google test on the PPC service page and a Meta process-led creative test. Record attendance, qualification, collected revenue and client outcomes.</p>
+          <span class="tag medium">Gate: qualified outcome evidence</span>
+        </article>
+        <article class="card">
+          <h3>Days 61–90 · allocate using economics</h3>
+          <p>Compare platform acquisition cost with collected service contribution. Scale only when observed economics and production capacity support it. Re-run this audit to confirm field Core Web Vitals.</p>
+          <span class="tag low">Gate: contribution, not raw lead volume</span>
+        </article>
+        <article class="card">
+          <h3>Inputs still needed</h3>
+          <p>Search Console and GA4 access; Semrush or Ahrefs data for rankings and backlinks; priority service and seller profile; actual cost per acquired client; qualified-call close rate; service mix and collection timing; paid-session cost and credit rules; review-platform profile URLs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="evidence">
+      <h2>Evidence &amp; limitations</h2>
+      <p class="muted">Public HTTP/HTML crawl of all 32 sitemap URLs, every unique internal link, and robots.txt, sitemap and llms.txt; Lighthouse lab runs on 4 pages; one web search for review profiles. No authenticated analytics or advertising accounts were inspected.</p>
+      <details>
+        <summary>Pages inspected, methods and coverage gaps</summary>
+        <p><b>Crawled (200):</b> homepage, contact-us, about-us, awards, case-studies, hacks, 16 service pages, the above-1M growth page, 6 case studies, privacy policy and refund policy. <b>Failed (404):</b> /terms-and-conditions, /blog, /book-a-call, /sitemap.xml (the site uses /sitemap_index.xml) and /llms.txt. Requests were made on 17 November 2026.</p>
+        <p><b>Performance:</b> Lighthouse 12.2.1 in local headless Chromium, single runs. The contact-page run failed. Console errors seen in the lab came from the test environment blocking third-party tags and are not reported as site faults.</p>
+        <p><b>Not measured:</b> live rankings, keyword volumes, backlinks and domain authority (no SEO-data connector was available in this session), CrUX field Core Web Vitals (PageSpeed API quota exhausted), AI citation visibility, form submissions, analytics firing, call tracking and CRM attribution. No real lead was submitted. Owner pricing and cost figures are not independently audited.</p>
+        <p><b>Interpretation:</b> Google policy observations are risk triage. No compliance approval is claimed. Not finding a review profile in search does not prove none exists. No SERP position, profit or AI citation is guaranteed.</p>
+      </details>
+    </section>
+
+    <footer class="footer">Report by Harris Farooqui, Creative Squad · AMZ Pro Venture · Re-audit 17 November 2026 · Baseline 10 November 2026</footer>
+  </main>
+</div>
+
+<script>
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const rows = [...document.querySelectorAll('#issueRows tr')];
+  const money = n => Number.isFinite(n)
+    ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(n)
+    : 'N/A';
+
+  function filter() {
+    let count = 0;
+    const q = $('query').value.toLowerCase();
+    rows.forEach(row => {
+      const ok = row.textContent.toLowerCase().includes(q)
+        && (!$('severity').value || row.dataset.priority === $('severity').value)
+        && (!$('change').value || row.dataset.change === $('change').value);
+      row.hidden = !ok;
+      if (ok) count++;
+    });
+    $('count').textContent = count + ' of ' + rows.length + ' review items';
+    $('empty').hidden = count !== 0;
+  }
+  ['query', 'severity', 'change'].forEach(id => $(id).addEventListener(id === 'query' ? 'input' : 'change', filter));
+  filter();
+
+  const storageKey = 'creative-squad-amz-review-2026-11-17';
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch (e) { }
+  const allowed = ['Open', 'In progress', 'Ready to verify'];
+  rows.forEach((row, i) => {
+    const select = row.querySelector('select');
+    if (Array.isArray(saved) && allowed.includes(saved[i])) select.value = saved[i];
+    select.addEventListener('change', () => {
+      try { localStorage.setItem(storageKey, JSON.stringify(rows.map(r => r.querySelector('select').value))); } catch (e) { }
+    });
+  });
+
+  function appendRow(body, values, profitIndex = -1) {
+    const tr = document.createElement('tr');
+    values.forEach((value, index) => {
+      const td = document.createElement('td');
+      td.textContent = String(value);
+      if (index === profitIndex) td.className = String(value).startsWith('-') ? 'negative' : 'positive';
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  }
+
+  function calculate() {
+    const fee = Number($('fee').value), cost = Number($('cost').value);
+    const google = Number($('google').value), meta = Number($('meta').value);
+    $('error').textContent = '';
+    const missing = ['cost', 'google', 'meta'].some(id => $(id).value.trim() === '');
+    if (missing || ![fee, cost, google, meta].every(Number.isFinite) || cost < 0 || cost > 100 || google < 0 || meta < 0) {
+      $('error').textContent = 'Enter non-negative budgets and a cost percentage between 0 and 100.';
+      $('threshold').textContent = 'Correct the inputs to calculate.';
+      $('breakRows').replaceChildren();
+      $('scenarioRows').replaceChildren();
+      return;
+    }
+    const margin = 1 - cost / 100;
+    const contribution = fee * margin;
+    $('threshold').textContent = money(contribution) + ' contribution per service client; ' +
+      (margin > 0 ? (1 / margin).toFixed(2) + '× media-only break-even ROAS.' : 'no positive contribution at 100% cost.');
+
+    $('breakRows').replaceChildren();
+    const platforms = [{ name: 'Google', budget: google, input: 'gCPA' }, { name: 'Meta', budget: meta, input: 'mCPA' }];
+    platforms.forEach(p => {
+      appendRow($('breakRows'), [
+        p.name,
+        p.budget === 0 ? money(0) : margin > 0 ? money(p.budget / margin) : 'Not achievable',
+        p.budget === 0 ? 0 : contribution > 0 ? Math.ceil(p.budget / contribution) : 'Not achievable'
+      ]);
+    });
+
+    $('scenarioRows').replaceChildren();
+    let shown = 0;
+    platforms.forEach(p => {
+      const raw = $(p.input).value;
+      if (raw.trim() === '') return;
+      const cpa = Number(raw);
+      if (!Number.isFinite(cpa) || cpa <= 0) { $('error').textContent = 'Assumed client CPA must be greater than zero.'; return; }
+      [{ name: 'Lower CPA', factor: 0.75 }, { name: 'Base CPA', factor: 1 }, { name: 'Higher CPA', factor: 1.5 }].forEach(s => {
+        const actual = cpa * s.factor, clients = p.budget / actual, revenue = clients * fee;
+        appendRow($('scenarioRows'), [p.name + ' / ' + s.name, money(actual), clients.toFixed(2), money(revenue), money(revenue * margin - p.budget)], 4);
+        shown++;
+      });
+    });
+    if (!shown) {
+      const tr = document.createElement('tr'), td = document.createElement('td');
+      td.colSpan = 5; td.textContent = 'Enter CPA assumptions to calculate. Profitability is undetermined.';
+      tr.appendChild(td); $('scenarioRows').appendChild(tr);
+    }
+  }
+  ['fee', 'cost', 'google', 'meta', 'gCPA', 'mCPA'].forEach(id => $(id).addEventListener('input', calculate));
+  calculate();
+
+
+  function issueData() {
+    return JSON.stringify({
+      website: 'https://www.amzproventure.com/', reviewDate: '2026-11-17', baseline: '2026-11-10',
+      note: 'Statuses are reviewer notes, not verified fixes.',
+      issues: rows.map((row, i) => ({ id: i + 1, priority: row.dataset.priority, sinceBaseline: row.dataset.change,
+        title: row.querySelector('b').textContent,
+        evidenceAndFix: row.querySelector('details').textContent.replace(/\s+/g, ' ').trim(),
+        status: row.querySelector('select').value }))
+    }, null, 2);
+  }
+  $('export').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([issueData()], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'creative-squad-amz-issues-2026-11-17.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    $('copyStatus').textContent = 'Downloaded ' + rows.length + ' issues as JSON.';
+  });
+  let openedForPrint = [];
+  window.addEventListener('beforeprint', () => {
+    openedForPrint = [...document.querySelectorAll('details:not([open])')];
+    openedForPrint.forEach(d => { d.open = true; });
+  });
+  window.addEventListener('afterprint', () => { openedForPrint.forEach(d => { d.open = false; }); });
+  $('print').addEventListener('click', () => window.print());
+  $('copyJson').addEventListener('click', () => {
+    navigator.clipboard.writeText(issueData())
+      .then(() => { $('copyStatus').textContent = 'Copied ' + rows.length + ' issues to the clipboard as JSON.'; })
+      .catch(() => { $('copyStatus').textContent = 'Your browser blocked clipboard access. Use Export instead.'; });
+  });
+</script>
+</body>
+</html>
