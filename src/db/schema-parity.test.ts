@@ -13,6 +13,10 @@ import * as sqliteBilling from "./billing.schema";
 import * as sqliteGa4 from "./ga4.schema";
 import * as sqliteGsc from "./gsc.schema";
 import * as sqliteTelemetry from "./telemetry.schema";
+import * as sqliteCrmGoogleAds from "./crm-google-ads.schema";
+import * as sqliteCrmLeads from "./crm-leads.schema";
+import * as sqliteCrmSales from "./crm-sales.schema";
+import * as sqliteCrmOps from "./crm-ops.schema";
 import * as pgApp from "./pg/app.schema";
 import * as pgProjectContext from "./pg/project-context.schema";
 import * as pgAudit from "./pg/audit.schema";
@@ -22,6 +26,10 @@ import * as pgBilling from "./pg/billing.schema";
 import * as pgGa4 from "./pg/ga4.schema";
 import * as pgGsc from "./pg/gsc.schema";
 import * as pgTelemetry from "./pg/telemetry.schema";
+import * as pgCrmGoogleAds from "./pg/crm-google-ads.schema";
+import * as pgCrmLeads from "./pg/crm-leads.schema";
+import * as pgCrmSales from "./pg/crm-sales.schema";
+import * as pgCrmOps from "./pg/crm-ops.schema";
 
 // Guards the ONE structural artifact `db:generate` does not regenerate: the
 // hand-written Postgres schema. The provider-aware `db`/`@/db/schema` barrel
@@ -152,6 +160,10 @@ const sqliteAppTables = tablesFrom(
   sqliteGa4,
   sqliteGsc,
   sqliteTelemetry,
+  sqliteCrmGoogleAds,
+  sqliteCrmLeads,
+  sqliteCrmSales,
+  sqliteCrmOps,
 );
 const pgAppTables = tablesFrom(
   pgApp,
@@ -162,6 +174,10 @@ const pgAppTables = tablesFrom(
   pgGa4,
   pgGsc,
   pgTelemetry,
+  pgCrmGoogleAds,
+  pgCrmLeads,
+  pgCrmSales,
+  pgCrmOps,
 );
 const sqliteAuthTables = tablesFrom(sqliteAuth);
 const pgAuthTables = tablesFrom(pgAuth);
