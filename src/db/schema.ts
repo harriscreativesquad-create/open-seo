@@ -8,6 +8,10 @@ import * as sqliteBilling from "./billing.schema";
 import * as sqliteGa4 from "./ga4.schema";
 import * as sqliteGsc from "./gsc.schema";
 import * as sqliteTelemetry from "./telemetry.schema";
+import * as sqliteCrmGoogleAds from "./crm-google-ads.schema";
+import * as sqliteCrmLeads from "./crm-leads.schema";
+import * as sqliteCrmSales from "./crm-sales.schema";
+import * as sqliteCrmOps from "./crm-ops.schema";
 import * as pgApp from "./pg/app.schema";
 import * as pgProjectContext from "./pg/project-context.schema";
 import * as pgAudit from "./pg/audit.schema";
@@ -17,6 +21,10 @@ import * as pgBilling from "./pg/billing.schema";
 import * as pgGa4 from "./pg/ga4.schema";
 import * as pgGsc from "./pg/gsc.schema";
 import * as pgTelemetry from "./pg/telemetry.schema";
+import * as pgCrmGoogleAds from "./pg/crm-google-ads.schema";
+import * as pgCrmLeads from "./pg/crm-leads.schema";
+import * as pgCrmSales from "./pg/crm-sales.schema";
+import * as pgCrmOps from "./pg/crm-ops.schema";
 
 // Canonical schema barrel. Repositories import their tables from here and the
 // provider-aware `db` from "@/db", so each repository is written ONCE for both
@@ -36,7 +44,11 @@ type AppSchema = typeof sqliteApp &
   typeof sqliteBilling &
   typeof sqliteGa4 &
   typeof sqliteGsc &
-  typeof sqliteTelemetry;
+  typeof sqliteTelemetry &
+  typeof sqliteCrmGoogleAds &
+  typeof sqliteCrmLeads &
+  typeof sqliteCrmSales &
+  typeof sqliteCrmOps;
 
 const runtimeSchema =
   getDatabaseProvider() === "postgres"
@@ -50,6 +62,10 @@ const runtimeSchema =
         ...pgGa4,
         ...pgGsc,
         ...pgTelemetry,
+        ...pgCrmGoogleAds,
+        ...pgCrmLeads,
+        ...pgCrmSales,
+        ...pgCrmOps,
       }
     : {
         ...sqliteApp,
@@ -61,6 +77,10 @@ const runtimeSchema =
         ...sqliteGa4,
         ...sqliteGsc,
         ...sqliteTelemetry,
+        ...sqliteCrmGoogleAds,
+        ...sqliteCrmLeads,
+        ...sqliteCrmSales,
+        ...sqliteCrmOps,
       };
 
 // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- guarded by schema-parity.test.ts
@@ -101,4 +121,37 @@ export const {
   ga4Connections,
   gscConnections,
   telemetryState,
+  crmMemberRoles,
+  crmSettings,
+  googleOauthConnections,
+  googleAdsManagerAccounts,
+  googleAdsClientAccounts,
+  campaigns,
+  adGroups,
+  ads,
+  campaignDailyMetrics,
+  salesTeams,
+  salesRepresentatives,
+  salesRepClientAccounts,
+  leads,
+  leadAttribution,
+  leadStatusHistory,
+  leadScoringWeights,
+  leadScores,
+  leadScoreFactors,
+  leadNotes,
+  leadAssignments,
+  leadFollowups,
+  salesOpportunities,
+  salesRevenue,
+  conversionActions,
+  conversionMappings,
+  offlineConversionQueue,
+  offlineConversionUploadLogs,
+  exchangeRates,
+  trackingHealth,
+  agencyAlerts,
+  notificationPreferences,
+  notifications,
+  auditLogs,
 } = schema;
